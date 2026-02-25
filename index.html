@@ -344,6 +344,44 @@
             box-shadow: 0 0 20px #ff4d4d;
         }
 
+        /* ----- Download CV Button (أحمر تحت المشاريع) ----- */
+        .download-cv-container {
+            text-align: center;
+            margin: 4rem 0 2rem 0;
+        }
+
+        .download-cv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ff4d4d;
+            color: #0a0a0a;
+            border: 2px solid #ff4d4d;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.3);
+        }
+
+        .download-cv-btn i {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .download-cv-btn:hover {
+            background: transparent;
+            color: #ff4d4d;
+            box-shadow: 0 0 30px #ff4d4d, 0 10px 30px #ff4d4d;
+            transform: translateY(-5px);
+        }
+
+        .download-cv-btn:hover i {
+            transform: translateY(3px);
+        }
+
         /* ----- Contact Section ----- */
         .contact-section {
             background: linear-gradient(145deg, #111, #1a1a1a);
@@ -612,6 +650,14 @@
                         <a href="https://hatim22hr7.github.io/HR7-SPEEDOMETER/" target="_blank" class="project-btn">Visit Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Download CV Button - باللون الأحمر تحت المشاريع -->
+            <div class="download-cv-container">
+                <a href="images/Hatim_Haouar_CV.pdf" download class="download-cv-btn">
+                    <i class="fas fa-file-pdf"></i> Download my CV
+                    <i class="fas fa-download"></i>
+                </a>
             </div>
         </div>
 
