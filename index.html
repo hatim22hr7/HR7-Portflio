@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR7 - Hatim Haouar</title>
+    <!-- أيقونة الموقع (Favicon) من مجلد images -->
+    <link rel="icon" type="image/png" href="images/HR7.png">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ----- Global Styles ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ededed;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+        }
+
+        /* ----- Navigation ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 4rem;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            background-color: #0a0a0aee;
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ff4d4d; /* جعلنا HR7 باللون الأحمر في الشعار */
+        }
+
+        .nav-links a {
+            color: #ededed;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d4d;
+        }
+
+        /* ----- Hero Section (مقسمة إلى عمودين: نص + صورة) ----- */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            margin-bottom: 3rem;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 0 0 300px; /* عرض ثابت للصورة */
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 4px solid #ff4d4d;
+            box-shadow: 0 20px 30px rgba(255, 77, 77, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 40px #ff4d4d;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .name-effect {
+            display: inline-block;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #fff, #ff9999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(255,77,77,0.3);
+        }
+
+        .name-effect:hover {
+            transform: scale(1.05) translateY(-2px);
+            text-shadow: 0 0 20px #ff4d4d, 0 0 40px #ff4d4d;
+        }
+
+        .hero-sub {
+            font-size: 2rem;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hr7-red {
+            color: #ff4d4d;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.3);
+        }
+
+        .hr7-red:hover {
+            transform: rotate(2deg) scale(1.1);
+            text-shadow: 0 0 25px red, 0 0 50px red;
+        }
+
+        /* ----- Infinite Scroll Section (IMG3 to IMG8) ----- */
+        .marquee-section {
+            margin: 4rem 0;
+            overflow: hidden;
+            background: #111;
+            padding: 2rem 0;
+        }
+
+        .marquee {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+
+        .marquee--top {
+            animation: scrollRight 30s linear infinite;
+        }
+
+        .marquee--bottom {
+            animation: scrollLeft 25s linear infinite;
+            margin-top: 1.5rem;
+        }
+
+        @keyframes scrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-item {
+            flex: 0 0 auto;
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #333;
+        }
+
+        .marquee-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #ff4d4d88;
+            border-color: #ff4d4d;
+        }
+
+        .marquee-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ----- Main Content Sections (كما هي) ----- */
+        .content-section {
+            margin: 5rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #ff4d4d;
+            padding-left: 1.5rem;
+            font-weight: 700;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .info-card {
+            background: #151515;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.7);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff4d4d;
+            box-shadow: 0 30px 40px -10px #ff4d4d33;
+        }
+
+        .info-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ff4d4d;
+        }
+
+        .image-showcase {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .image-showcase img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #333;
+            transition: all 0.4s;
+            filter: grayscale(0.5);
+        }
+
+        .image-showcase img:hover {
+            transform: rotate(3deg) scale(1.1);
+            border-color: #ff4d4d;
+            filter: grayscale(0);
+            box-shadow: 0 0 30px #ff4d4d;
+        }
+
+        .full-width-img {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .full-width-img img {
+            max-width: 100%;
+            border-radius: 25px;
+            border: 3px solid #ff4d4d;
+            transition: transform 0.5s;
+        }
+
+        .full-width-img img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 40px 60px -10px #ff4d4d;
+        }
+
+        /* ----- Projects Section ----- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #1a1a1a;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: #ff4d4d;
+            box-shadow: 0 30px 40px -10px #ff4d4d;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid #ff4d4d;
+        }
+
+        .project-content {
+            padding: 1.8rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.8rem;
+            color: #ff4d4d;
+            margin-bottom: 1rem;
+        }
+
+        .project-btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .project-btn:hover {
+            background: #ff4d4d;
+            color: #0a0a0a;
+            box-shadow: 0 0 20px #ff4d4d;
+        }
+
+        /* ----- Contact Section ----- */
+        .contact-section {
+            background: linear-gradient(145deg, #111, #1a1a1a);
+            border-radius: 40px;
+            padding: 3rem;
+            margin: 5rem 0;
+            border: 1px solid #333;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem 1.8rem;
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 60px;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 20px #ff4d4d55;
+        }
+
+        .submit-btn {
+            background: #ff4d4d;
+            color: #0a0a0a;
+            border: none;
+            padding: 1.2rem 2rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ff4d4d;
+            width: fit-content;
+            margin: 0 auto;
+            padding-left: 4rem;
+            padding-right: 4rem;
+        }
+
+        .submit-btn:hover {
+            background: transparent;
+            color: #ff4d4d;
+            box-shadow: 0 0 30px #ff4d4d;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: #222;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #333;
+            transition: all 0.3s;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            border-color: #ff4d4d;
+            color: #ff4d4d;
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 10px 20px #ff4d4d55;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #111;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+        }
+
+        hr {
+            border-color: #333;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            .hero-image {
+                flex: 0 0 250px;
+                width: 250px;
+            }
+            .hero-sub {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container, nav { padding: 1rem; }
+            .marquee-item { width: 150px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">HR7</div>
+        <div class="nav-links">
+            <a href="#about">ABOUT</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section مع صورة Hatim.png على اليمين -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                Hello i'm <span class="name-effect">Hatim Haouar</span>
+            </h1>
+            <div class="hero-sub">
+                you can call me <span class="hr7-red">HR7</span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- صورة Hatim من مجلد images -->
+            <img src="images/hatim.png" alt="Hatim Haouar">
+        </div>
+    </div>
+
+    <!-- Infinite Scrolling Image Rows (IMG3 to IMG8 من مجلد images) -->
+    <div class="marquee-section">
+        <!-- Top row - scrolls RIGHT -->
+        <div class="marquee marquee--top">
+            <!-- المجموعة الأولى -->
+            <div class="marquee-item"><img src="images/IMG3.jpg" alt="IMG3"></div>
+            <div class="marquee-item"><img src="images/IMG4.jpg" alt="IMG4"></div>
+            <div class="marquee-item"><img src="images/IMG5.jpg" alt="IMG5"></div>
+            <div class="marquee-item"><img src="images/IMG6.jpg" alt="IMG6"></div>
+            <div class="marquee-item"><img src="images/IMG7.jpg" alt="IMG7"></div>
+            <div class="marquee-item"><img src="images/IMG8.jpg" alt="IMG8"></div>
+            <!-- المجموعة المكررة -->
+            <div class="marquee-item"><img src="images/IMG3.jpg" alt="IMG9"></div>
+            <div class="marquee-item"><img src="images/IMG4.jpg" alt="IMG10"></div>
+            <div class="marquee-item"><img src="images/IMG5.jpg" alt="IMG11"></div>
+            <div class="marquee-item"><img src="images/IMG6.jpg" alt="IMG12"></div>
+            <div class="marquee-item"><img src="images/IMG7.jpg" alt="IMG13"></div>
+            <div class="marquee-item"><img src="images/IMG8.jpg" alt="IMG14"></div>
+        </div>
+
+        <!-- Bottom row - scrolls LEFT -->
+        <div class="marquee marquee--bottom">
+            <div class="marquee-item"><img src="images/IMG9.jpg" alt="IMG3"></div>
+            <div class="marquee-item"><img src="images/IMG10.jpg" alt="IMG4"></div>
+            <div class="marquee-item"><img src="images/IMG11.jpg" alt="IMG5"></div>
+            <div class="marquee-item"><img src="images/IMG12.jpg" alt="IMG6"></div>
+            <div class="marquee-item"><img src="images/IMG13.jpg" alt="IMG7"></div>
+            <div class="marquee-item"><img src="images/IMG14.jpg" alt="IMG8"></div>
+            <div class="marquee-item"><img src="images/IMG9.jpg" alt="IMG9"></div>
+            <div class="marquee-item"><img src="images/IMG10.jpg" alt="IMG10"></div>
+            <div class="marquee-item"><img src="images/IMG11.jpg" alt="IMG11"></div>
+            <div class="marquee-item"><img src="images/IMG12.jpg" alt="IMG12"></div>
+            <div class="marquee-item"><img src="images/IMG13.jpg" alt="IMG13"></div>
+            <div class="marquee-item"><img src="images/IMG14.jpg" alt="IMG14"></div>
+        </div>
+    </div>
+
+
+
+    <!-- Main content (باقي الأقسام) -->
+    <div class="container">
+        <!-- Who am i? (ABOUT section) -->
+        <div id="about" class="content-section">
+            <h2 class="section-title">About Me</h2>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Who am i ?</h3>
+                    <p>Hello, I'm Hatim Haouar, a Digital Infrastructure Specialist, Cybersecurity Expert, Penetration Tester, Systems Professional, Photographer, Designer, and Professional Video Editor.</p>
+                    <div class="image-showcase">
+                        <img src="https://i.imgur.com/ADxX1ve.png" alt="Servers">
+                        <img src="https://i.imgur.com/w9FN9nh.png" alt="Cybersecurity">
+                        <img src="https://i.imgur.com/iapxCDO.png" alt="Coding">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="content-section">
+       
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Digital Infrastructure Specialist at CMC RSK</h3>
+                    <p>A technician specializing in networks and systems, managing and repairing electronic devices, connecting devices to each other in a network using protocols, and managing tasks by creating scripts using algorithms.</p>
+                    <div class="image-showcase">
+                        <img src="https://i.imgur.com/3Em4VED.png" alt="Network Hardware">
+                        <img src="https://i.imgur.com/uIjwlo1.png" alt="Repair">
+                        <img src="https://i.imgur.com/TUoOQJf.png" alt="Infrastructure">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+ <!-- Education Section -->
+        <div class="content-section">
+       
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>Self-learning, security, and ethical hacking</h3>
+                    <p>Interested in self-learning in cybersecurity, protection, and ethical hacking; studying system and network behavior; penetration testing in a dedicated virtual environment; and researching and delving into the internet and gathering information (OSINT).</p>
+                    <div class="image-showcase">
+                        <img src="https://i.imgur.com/71mrstX.png" alt="Network Hardware">
+                        <img src="https://i.imgur.com/Vsus4m5.png" alt="Repair">
+                        <img src="https://i.imgur.com/OwgP7GX.png" alt="Infrastructure">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div id="projects" class="content-section">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://i.imgur.com/pBw0Cde.jpeg" alt="Network Scanner" class="project-img">
+                    <div class="project-content">
+                        <h3>HR7 Net Scanner</h3>
+                        <p>A tool that monitors devices on a local network and provides their information (IP address, device type, status).</p>
+                        <!-- رابط جيت هاب للمشروع الأول (يمكن تغيير الرابط) -->
+                        <a href="https://github.com/hatim22hr7/HR7-Net-Scanner" target="_blank" class="project-btn">Visit Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://i.imgur.com/tVh7JrY.png" alt="WiFi Speedometer" class="project-img">
+                    <div class="project-content">
+                        <h3>HR7 Speedometer</h3>
+                        <p>Measures your WiFi speed and provides your public IP address with detailed download/upload analysis.</p>
+                        <!-- رابط جيت هاب للمشروع الثاني (يمكن تغيير الرابط) -->
+                        <a href="https://hatim22hr7.github.io/HR7-SPEEDOMETER/" target="_blank" class="project-btn">Visit Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="contact-section">
+            <h2 class="section-title" style="text-align: center; border-left: none; border-bottom: 3px solid #ff4d4d; padding-bottom: 1rem;">Contact Me</h2>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Your Message..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+
+            <div class="social-links">
+                <!-- أيقونات التواصل الاجتماعي مع روابط المواقع الرسمية -->
+                <a href="https://www.facebook.com/hatim.haouar/" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com/Hatim_Haouar_7" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.twitch.tv/hatim_haouar_7"_blank" class="social-icon"><i class="fab fa-twitch"></i></a>
+                <a href="https://www.instagram.com/hatim.haouar.7/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/hatim-haouar-438676374" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/hatim22hr7" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Hatim Haouar (HR7)</p>
+    </footer>
+</body>
+</html>
